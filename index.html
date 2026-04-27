@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Zadania JS</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        section { border-bottom: 1px solid #ccc; padding: 10px 0; }
+        .res { font-weight: bold; color: blue; margin-left: 10px; }
+        input { width: 50px; }
+    </style>
+</head>
+<body>
+
+    <section>1. Liczby 1-10:<span id="z1" class="res"></span></section>
+    <section>2. Liczby 10-1:<span id="z2" class="res"></span></section>
+    <section>3. Suma 1-10:<span id="z3" class="res"></span></section>
+    <section>4. Parzyste:<span id="z4" class="res"></span></section>
+
+    <section>
+        5. Oszczędności: 
+        Miesiace: <input type="number" id="x5"> 
+        Kwota: <input type="number" id="y5">
+        <button onclick="f5()">Oblicz</button>
+        <span id="z5" class="res"></span>
+    </section>
+
+    <section>6. Suma ciągu (100 el):<span id="z6" class="res"></span></section>
+    <section>7. Piramida 10x10:<span id="z7" class="res"></span></section>
+
+    <section>
+        8-10. Ściana: 
+        X:<input type="number" id="x9"> 
+        Y:<input type="number" id="y9"> 
+        Z:<input type="number" id="z9"> 
+        K:<input type="number" id="k10">
+        <button onclick="f9()">Oblicz</button>
+        <span id="z9" class="res"></span>
+    </section>
+
+    <section>
+        11. Kalkulator: 
+        <input type="number" id="ka"> 
+        <input type="text" id="kop" style="width:30px"> 
+        <input type="number" id="kb">
+        <button onclick="f11()">=</button>
+        <span id="z11" class="res"></span>
+    </section>
+
+    <section>
+        12. Ciąg: 
+        N:<input type="number" id="n12"> 
+        X:<input type="number" id="x12"> 
+        Y:<input type="number" id="y12">
+        <button onclick="f12()">Genezuj</button>
+        <span id="z12" class="res"></span>
+    </section>
+
+    <section>13. Suma do zera: <button onclick="f13()">Start</button></section>
+
+    <section>
+        14. Silnia: <input type="number" id="n14">
+        <button onclick="f14()">!</button>
+        <span id="z14" class="res"></span>
+    </section>
+
+    <section>
+        15. Kwadraty: 
+        n:<input type="number" id="n15"> 
+        start:<input type="number" id="x15">
+        <button onclick="f15()">Genezuj</button>
+        <span id="z15" class="res"></span>
+    </section>
+
+    <section>16. Losowanie: <button onclick="f16()">Losuj</button><div id="z16" class="res"></div></section>
+
+    <script>
+        document.getElementById('z1').innerText = Array.from({length: 10}, (_, i) => i + 1).join(" ");
+        document.getElementById('z2').innerText = Array.from({length: 10}, (_, i) => 10 - i).join(" ");
+        
+        let s3 = 0; for(let i=1; i<=10; i++) s3 += i;
+        document.getElementById('z3').innerText = s3;
+
+        let r4 = ""; for(let i=1; i<=10; i++) r4 += (i*2) + " ";
+        document.getElementById('z4').innerText = r4;
+
+        function f5() {
+            let x = Number(document.getElementById('x5').value), y = Number(document.getElementById('y5').value), s = 0;
+            for(let i=0; i<x; i++) s = (s + y) * 1.08;
+            document.getElementById('z5').innerText = s.toFixed(2);
+        }
+
+        let a1=5, r=10, n=100;
+        document.getElementById('z6').innerText = ((2*a1 + (n-1)*r) / 2) * n;
+
+        let s7 = 0; for(let i=1; i<=10; i++) s7 += (i*i);
+        document.getElementById('z7').innerText = s7;
+
+        function f9() {
+            let x = Number(document.getElementById('x9').value), y = Number(document.getElementById('y9').value);
+            let z = Number(document.getElementById('z9').value), k = Number(document.getElementById('k10').value);
+            let c = 0;
+            for(let i=0; i<y; i++) { if(x <= 0) break; c += x; x -= z; }
+            document.getElementById('z9').innerText = c + " szt, " + (c*k) + " kg";
+        }
+
+        function f11() {
+            let a = Number(document.getElementById('ka').value), b = Number(document.getElementById('kb').value), op = document.getElementById('kop').value;
+            let res = (op=='+') ? a+b : (op=='-') ? a-b : (op=='*') ? a*b : (op=='/') ? a/b : "err";
+            document.getElementById('z11').innerText = res;
+        }
+
+        function f12() {
+            let n = Number(document.getElementById('n12').value), x = Number(document.getElementById('x12').value), y = Number(document.getElementById('y12').value);
+            let res = ""; for(let i=0; i<n; i++) res += (x + i*y) + " ";
+            document.getElementById('z12').innerText = res;
+        }
+
+        function f13() {
+            let s; do { s = Number(prompt("A:")) + Number(prompt("B:")); alert(s); } while(s !== 0);
+        }
+
+        function f14() {
+            let n = Number(document.getElementById('n14').value), r = 1;
+            for(let i=1; i<=n; i++) r *= i;
+            document.getElementById('z14').innerText = r;
+        }
+
+        function f15() {
+            let n = Number(document.getElementById('n15').value), x = Number(document.getElementById('x15').value), r = "";
+            for(let i=0; i<n; i++) { r += x + " "; x = x * x; }
+            document.getElementById('z15').innerText = r;
+        }
+
+        function f16() {
+            let s = 0, ns = [];
+            for(let i=0; i<10; i++) { let l = Math.floor(Math.random()*51)+50; ns.push(l); s += l; }
+            document.getElementById('z16').innerText = ns.join(", ") + " | Suma: " + s + " | Śr: " + (s/10);
+        }
+    </script>
+</body>
+</html>
